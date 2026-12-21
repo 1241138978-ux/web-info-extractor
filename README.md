@@ -39,3 +39,24 @@ print(info.title, info.link_count)
 ```bash
 uv run pytest
 ```
+
+## 构建软件包
+
+```bash
+uv build
+```
+
+构建结果位于 `dist/`，包含 Wheel 和 sdist。
+
+## Docker
+
+镜像默认命令会在容器内运行全部 pytest 测试：
+
+```bash
+docker build -t web-info-extractor:0.1.0 .
+docker run --rm web-info-extractor:0.1.0
+```
+
+## 持续集成
+
+`.github/workflows/ci.yml` 在推送到 `main` 或向 `main` 发起 Pull Request 时运行，执行 pytest、Ruff 检查、软件包构建和 Docker 镜像构建，并上传 `python-package` Artifact。
