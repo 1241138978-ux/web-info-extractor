@@ -71,6 +71,7 @@ def test_module_entrypoint(monkeypatch):
         "extract",
         lambda self, url: PageInfo("T", []),
     )
+    monkeypatch.delitem(sys.modules, "web_info_extractor.cli")
 
     with pytest.raises(SystemExit) as exc_info:
         runpy.run_module("web_info_extractor.cli", run_name="__main__")
